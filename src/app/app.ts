@@ -427,4 +427,16 @@ import { ControlCount } from './control-count/control-count';
 // Counter App in Angular with Signals
 export class App{
   counter:WritableSignal<number>=signal<number>(0)
+
+  increment(){
+    this.counter.update((val)=>val+1)
+  }
+  decrement(){
+    if(this.counter()>0){
+      this.counter.update((val)=>val-1)
+    }
+  }
+  reset(){
+    this.counter.set(0)
+  }
 }
