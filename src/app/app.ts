@@ -2,6 +2,7 @@ import { Component, computed, effect, Signal, signal, WritableSignal } from '@an
 import { RouterOutlet } from '@angular/router';
 import { DisplayCount } from './display-count/display-count';
 import { ControlCount } from './control-count/control-count';
+import { Footer } from './footer/footer';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -12,7 +13,7 @@ import { ControlCount } from './control-count/control-count';
 
 @Component({
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
-  imports: [RouterOutlet, DisplayCount, ControlCount],
+  imports: [RouterOutlet, DisplayCount, ControlCount, Footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -424,19 +425,24 @@ import { ControlCount } from './control-count/control-count';
 
 // }
 
-// Counter App in Angular with Signals
+// // Counter App in Angular with Signals
+// export class App{
+//   counter:WritableSignal<number>=signal<number>(0)
+
+//   increment(){
+//     this.counter.update((val)=>val+1)
+//   }
+//   decrement(){
+//     if(this.counter()>0){
+//       this.counter.update((val)=>val-1)
+//     }
+//   }
+//   reset(){
+//     this.counter.set(0)
+//   }
+// }
+
+// Make Angular Component Without CLI 
 export class App{
   counter:WritableSignal<number>=signal<number>(0)
-
-  increment(){
-    this.counter.update((val)=>val+1)
-  }
-  decrement(){
-    if(this.counter()>0){
-      this.counter.update((val)=>val-1)
-    }
-  }
-  reset(){
-    this.counter.set(0)
-  }
 }
