@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { DisplayCount } from './display-count/display-count';
 import { ControlCount } from './control-count/control-count';
 import { Footer } from './footer/footer';
+import { CommonModule } from '@angular/common';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -13,7 +14,7 @@ import { Footer } from './footer/footer';
 
 @Component({
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
-  imports: [RouterOutlet, DisplayCount, ControlCount, Footer],
+  imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -442,7 +443,23 @@ import { Footer } from './footer/footer';
 //   }
 // }
 
-// Make Angular Component Without CLI 
+// // Make Angular Component Without CLI 
+// export class App{
+//   counter:WritableSignal<number>=signal<number>(0)
+// }
+
+// Pipes in Angular 
+// CommonModule --> Import necessary
 export class App{
-  counter:WritableSignal<number>=signal<number>(0)
+  title = signal("Angular 22 Pipes")
+  text = signal("")
+  mobile = signal("samsung")
+  date = signal("11-25-2026")
+  today = signal(new Date())
+  price = signal(10000)
+  user = signal({
+    name:"Deepak Thakur",
+    email:"deepak@test.com",
+    age:26
+  })
 }

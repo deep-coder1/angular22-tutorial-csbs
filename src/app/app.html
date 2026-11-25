@@ -380,5 +380,32 @@
 </div> -->
 
 <!-- Make Angular Component Without CLI  -->
-<h1>Make Angular Component Without CLI </h1>
-<app-footer></app-footer>
+<!-- <h1>Make Angular Component Without CLI </h1>
+<app-footer></app-footer> -->
+
+<!-- Pipes in Angular  -->
+<h1>Pipes in Angular </h1>
+<h2>Original Text: {{ title() }}</h2>
+<h2>Uppercase: {{ title() | uppercase }}</h2>
+<h2>Lowercase: {{ title() | lowercase }}</h2>
+<h2>Titlecase: {{ title() | titlecase }}</h2>
+
+<h2>Text: {{ text() | titlecase}}</h2>
+<input type="text" [value]="text()" (input)="text.set($event.target.value)" placeholder="Enter Text">
+
+<hr>
+<h3>I bought a {{mobile() | titlecase}} mobile on {{date()}} in INR {{price()}} </h3>
+
+<h2>Price: {{price() | currency:'INR'}}</h2>
+<hr>
+<h2>Today's Date: {{today() | date}}</h2>
+<h2>Today's Date: {{today() | date:'shortDate'}}</h2>
+<h2>Today's Date: {{today() | date:'longDate'}}</h2>
+<h2>Today's Date: {{today() | date:'mm'}}</h2>
+<h2>Today's Date: {{today() | date:'dd'}}</h2>
+<h2>Today's Date: {{today() | date:'yy'}}</h2>
+<h2>Today's Date: {{today() | date:'yyyy'}}</h2>
+<h2>Today's Date: {{today() | date:'full'}}</h2>
+
+<hr>
+<h2>User: {{user() | json}}</h2>
