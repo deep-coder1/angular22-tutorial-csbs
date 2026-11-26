@@ -384,7 +384,7 @@
 <app-footer></app-footer> -->
 
 <!-- Pipes in Angular  -->
-<h1>Pipes in Angular </h1>
+<!-- <h1>Pipes in Angular </h1>
 <h2>Original Text: {{ title() }}</h2>
 <h2>Uppercase: {{ title() | uppercase }}</h2>
 <h2>Lowercase: {{ title() | lowercase }}</h2>
@@ -408,4 +408,20 @@
 <h2>Today's Date: {{today() | date:'full'}}</h2>
 
 <hr>
-<h2>User: {{user() | json}}</h2>
+<h2>User: {{user() | json}}</h2> -->
+
+<!-- Custom Pipes in Angular -->
+<h1>Custom Pipes in Angular</h1>
+<h2>Original Text: {{ title() }}</h2>
+<h2>Trimmed Text: {{ title() | trimText | uppercase}}</h2>
+<h2>Trimmed Text: {{ name() | trimText:1 }}</h2>
+<h2>Trimmed Text: {{ name() | trimText:5 | lowercase}}</h2>
+<h2>Trimmed Text: {{ name() | trimText:10 }}</h2>
+
+<hr>
+<h3>I bought a {{mobile() | titlecase}} mobile on {{date()}} in INR {{price() | currency:'INR':true}} </h3>
+
+<h3>Amount: {{amount() | currencyConvertor | currency:'INR'}}</h3>
+<h3>Amount: {{amount() | currencyConvertor:30 | currency:'INR'}}</h3>
+<h3>Amount: {{amount() | currencyConvertor:120 | currency:'INR'}}</h3>
+

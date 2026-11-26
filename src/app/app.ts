@@ -4,6 +4,8 @@ import { DisplayCount } from './display-count/display-count';
 import { ControlCount } from './control-count/control-count';
 import { Footer } from './footer/footer';
 import { CommonModule } from '@angular/common';
+import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
+import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -14,7 +16,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
-  imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule],
+  imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -448,18 +450,30 @@ import { CommonModule } from '@angular/common';
 //   counter:WritableSignal<number>=signal<number>(0)
 // }
 
-// Pipes in Angular 
-// CommonModule --> Import necessary
+// // Pipes in Angular 
+// // CommonModule --> Import necessary
+// export class App{
+//   title = signal("Angular 22 Pipes")
+//   text = signal("")
+//   mobile = signal("samsung")
+//   date = signal("11-25-2026")
+//   today = signal(new Date())
+//   price = signal(10000)
+//   user = signal({
+//     name:"Deepak Thakur",
+//     email:"deepak@test.com",
+//     age:26
+//   })
+// }
+
+// Custom Pipes in Angular
+//  ng g pipe custom-pipe/trimText -- Generate custom pipe
+// ng g pipe custom-pipe/currency-convertor
 export class App{
-  title = signal("Angular 22 Pipes")
-  text = signal("")
+  title = signal("Angular 22 Custom Pipes")
+  name = signal("My name is deepak thakur")
   mobile = signal("samsung")
-  date = signal("11-25-2026")
-  today = signal(new Date())
+  date = signal("11-26-2026")
   price = signal(10000)
-  user = signal({
-    name:"Deepak Thakur",
-    email:"deepak@test.com",
-    age:26
-  })
+  amount = signal(20)
 }
