@@ -1,5 +1,5 @@
 import { Component, computed, effect, Signal, signal, WritableSignal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { DisplayCount } from './display-count/display-count';
 import { ControlCount } from './control-count/control-count';
 import { Footer } from './footer/footer';
@@ -16,7 +16,8 @@ import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 
 @Component({
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
-  imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
+  // imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
+  imports: [CommonModule, RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -466,11 +467,22 @@ import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 //   })
 // }
 
-// Custom Pipes in Angular
-//  ng g pipe custom-pipe/trimText -- Generate custom pipe
-// ng g pipe custom-pipe/currency-convertor
+// // Custom Pipes in Angular
+// //  ng g pipe custom-pipe/trimText -- Generate custom pipe
+// // ng g pipe custom-pipe/currency-convertor
+// export class App{
+//   title = signal("Angular 22 Custom Pipes")
+//   name = signal("My name is deepak thakur")
+//   mobile = signal("samsung")
+//   date = signal("11-26-2026")
+//   price = signal(10000)
+//   amount = signal(20)
+// }
+
+
+// Routing in Angular 
 export class App{
-  title = signal("Angular 22 Custom Pipes")
+  title = signal("Angular 22 Routing")
   name = signal("My name is deepak thakur")
   mobile = signal("samsung")
   date = signal("11-26-2026")

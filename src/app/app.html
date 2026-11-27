@@ -411,7 +411,7 @@
 <h2>User: {{user() | json}}</h2> -->
 
 <!-- Custom Pipes in Angular -->
-<h1>Custom Pipes in Angular</h1>
+<!-- <h1>Custom Pipes in Angular</h1>
 <h2>Original Text: {{ title() }}</h2>
 <h2>Trimmed Text: {{ title() | trimText | uppercase}}</h2>
 <h2>Trimmed Text: {{ name() | trimText:1 }}</h2>
@@ -423,5 +423,19 @@
 
 <h3>Amount: {{amount() | currencyConvertor | currency:'INR'}}</h3>
 <h3>Amount: {{amount() | currencyConvertor:30 | currency:'INR'}}</h3>
-<h3>Amount: {{amount() | currencyConvertor:120 | currency:'INR'}}</h3>
+<h3>Amount: {{amount() | currencyConvertor:120 | currency:'INR'}}</h3> -->
+
+
+<!-- Routing in Angular  -->
+<h1>Routing in Angular</h1>
+<hr>
+<!-- <a href="/about">About used href slow</a> -->
+<ul style="display: flex; gap: 10px; list-style: none;">
+  <li><a routerLink="/">Home</a></li>
+  <li><a routerLink="/about">About</a></li>
+  <li><a routerLink="/login">Login</a></li>
+  <li><a routerLink="/profile">Profile</a></li>
+</ul>
+<hr>
+<router-outlet></router-outlet>
 
