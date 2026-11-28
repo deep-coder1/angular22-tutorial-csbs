@@ -6,6 +6,7 @@ import { Footer } from './footer/footer';
 import { CommonModule } from '@angular/common';
 import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
 import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
+import { Header } from './components/header/header';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -17,7 +18,8 @@ import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 @Component({
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
   // imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
-  imports: [CommonModule, RouterOutlet, RouterLink],
+  // imports: [CommonModule, RouterOutlet, RouterLink, Header],
+  imports: [CommonModule, RouterOutlet, Header],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -480,12 +482,14 @@ import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 // }
 
 
-// Routing in Angular 
+// // Routing in Angular 
+// // RouterOutlet, RouterLink -- Import necessary
+// export class App{
+//   title = signal("Angular 22 Routing")
+// }
+
+// Header Component for Angular Routing 
 export class App{
   title = signal("Angular 22 Routing")
-  name = signal("My name is deepak thakur")
-  mobile = signal("samsung")
-  date = signal("11-26-2026")
-  price = signal(10000)
-  amount = signal(20)
+  name = signal("Deepak Thakur")
 }
