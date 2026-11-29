@@ -488,8 +488,12 @@ import { Header } from './components/header/header';
 //   title = signal("Angular 22 Routing")
 // }
 
-// Header Component for Angular Routing 
+// // Header Component for Angular Routing 
+// ng g c components/header
+// export class App{
+// }
+
+// 404 Page and Redirection in Angular Routing
+// ng g c pages/page-not-found
 export class App{
-  title = signal("Angular 22 Routing")
-  name = signal("Deepak Thakur")
 }
