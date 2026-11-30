@@ -493,7 +493,12 @@ import { Header } from './components/header/header';
 // export class App{
 // }
 
-// 404 Page and Redirection in Angular Routing
-// ng g c pages/page-not-found
+// // 404 Page and Redirection in Angular Routing
+// // ng g c pages/page-not-found
+// export class App{
+// }
+
+// Query Params in Angular Routing 
 export class App{
+  
 }

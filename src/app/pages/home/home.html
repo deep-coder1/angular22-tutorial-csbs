@@ -1,2 +1,14 @@
 <h2>Home Page</h2>
-<button (click)="goToProfile()">Go to Profile Page</button>
+<!-- <button (click)="goToProfile()">Go to Profile Page</button> -->
+<button routerLink="/profile" [queryParams]="{ id: userData().id, name: userData().name, age: userData().age }">
+  Go to Deepak's Profile Page
+</button>
+
+<br>
+<button routerLink="/profile" [queryParams]="{ id: 2, name: 'sam', age: 30 }">
+  Go to Sam's Profile Page
+</button>
+
+<button (click)="goToJohnsProfile()">
+  Go to John's Profile Page
+</button>
