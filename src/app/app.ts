@@ -498,7 +498,12 @@ import { Header } from './components/header/header';
 // export class App{
 // }
 
-// Query Params in Angular Routing 
+// // Query Params in Angular Routing 
+// export class App{
+// }
+
+// Route Params in Angular Routing 
 export class App{
   
 }
+

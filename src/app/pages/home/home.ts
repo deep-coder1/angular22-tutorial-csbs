@@ -25,4 +25,9 @@ export class Home{
   }
 
   constructor(public router:Router){}
+
+  goToAboutPage(){
+    const user = this.userData();
+    this.router.navigate(['about', user.name, user.age]);
+  }
 }

@@ -9,6 +9,16 @@
   Go to Sam's Profile Page
 </button>
 
+<br>
 <button (click)="goToJohnsProfile()">
   Go to John's Profile Page
 </button>
+
+<hr>
+
+<a routerLink="/about/sandeep">Go to About Sandeep Page</a>
+<br>
+<a [routerLink]="['/about', userData().name, userData().age]">Go to About {{ userData().name }} Page</a>
+<br>
+<button (click)="goToAboutPage()">Go to About Page</button>
+
