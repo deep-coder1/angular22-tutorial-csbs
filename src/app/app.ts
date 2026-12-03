@@ -507,6 +507,9 @@ import { Header } from './components/header/header';
 // }
 
 // Nested or Child Routing in Angular 22 
+// ng g c pages/home2
+// ng g c pages/user2
+// ng g c pages/setting
 export class App {
 
 }
