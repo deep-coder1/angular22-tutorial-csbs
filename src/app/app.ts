@@ -19,7 +19,7 @@ import { Header } from './components/header/header';
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
   // imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
   // imports: [CommonModule, RouterOutlet, RouterLink, Header],
-  imports: [CommonModule, RouterOutlet, Header],
+  imports: [CommonModule, RouterOutlet, Header, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -502,8 +502,12 @@ import { Header } from './components/header/header';
 // export class App{
 // }
 
-// Route Params in Angular Routing 
-export class App{
-  
+// // Route Params in Angular Routing 
+// export class App{
+// }
+
+// Nested or Child Routing in Angular 22 
+export class App {
+
 }
 
