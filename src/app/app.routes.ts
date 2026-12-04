@@ -9,6 +9,7 @@ import { UserDetails } from './pages/user-details/user-details';
 import { Home2 } from './pages/home2/home2';
 import { User2 } from './pages/user2/user2';
 import { Setting } from './pages/setting/setting';
+import { Admin } from './pages/admin/admin';
 
 export const routes: Routes = [
     // {path: '', redirectTo: 'home', pathMatch: 'full'},
@@ -28,11 +29,15 @@ export const routes: Routes = [
     
     // Nested routes
     {path: "", component:Home2},
-    {path: "user2", component:User2,
+    {path: "admin", loadComponent:()=> import('./pages/admin/admin').then((c)=>c.Admin),},
+    {path: "user2", 
+        // component:User2,
+        loadComponent:()=> import('./pages/user2/user2').then((c)=>c.User2),
+
         children:[
             {path: '', redirectTo:"profile", pathMatch:"full"},
-            {path: 'profile', component:Profile},
-            {path: 'setting', component:Setting},
+            {path: 'profile', loadComponent:()=> import('./pages/profile/profile').then((c)=>c.Profile),},
+            {path: 'setting', loadComponent:()=> import('./pages/setting/setting').then((c)=>c.Setting),},
         ]
     },
 
