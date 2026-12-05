@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
 import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 import { Header } from './components/header/header';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -19,7 +20,9 @@ import { Header } from './components/header/header';
   // imports: [RouterOutlet, Profile, UserData, AdminData, FormsModule, CommonModule, NgSwitchCase, NgSwitch, NgSwitchDefault, SearchBox, Child],
   // imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
   // imports: [CommonModule, RouterOutlet, RouterLink, Header],
-  imports: [CommonModule, RouterOutlet, Header, RouterLink],
+  // imports: [CommonModule, RouterOutlet, Header, RouterLink],
+  // Reactive Form
+  imports: [CommonModule, ReactiveFormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -514,6 +517,23 @@ import { Header } from './components/header/header';
 // Lazy Loading with Routing in Angular 
 // ng g c pages/admin
 
+// export class App {
+// }
+
+// Forms in Angular 
+// Reactive Forms in Angular
+// Form Grouping in Reactive Forms
 export class App {
+  email = new FormControl("default@test.com")
+  password = new FormControl("12345")
+
+  login(){
+    console.log(this.email.value, this.password.value);
+  }
+
+  reset(){
+    this.email.setValue("");
+    this.password.setValue("");
+  }
 }
 

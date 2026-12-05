@@ -460,7 +460,7 @@
 
 <!-- Nested or Child Routing in Angular 22  -->
 <!-- Lazy Loading with Routing in Angular  -->
-<h1>Nested or Child Routing in Angular 22</h1>
+<!-- <h1>Nested or Child Routing in Angular 22</h1>
 <h1>Lazy Loading with Routing in Angular</h1>
 <nav>
   <ul style="display: flex; gap: 10px; list-style: none">
@@ -471,7 +471,21 @@
 </nav>
 <hr />
 
-<router-outlet></router-outlet>
+<router-outlet></router-outlet> -->
 
-<!-- Lazy Loading with Routing in Angular  -->
-<!-- <h1>Lazy Loading with Routing in Angular</h1> -->
+
+<!-- Forms in Angular  -->
+<h1>Forms in Angular </h1>
+<ul>
+  <li>Email: {{email.value}}</li>
+  <li>Password: {{password.value}}</li>
+</ul>
+
+<h1>Reactive Forms in Angular </h1>
+<input type="text" placeholder="Enter Email" [formControl]="email" />
+<br><br>
+<input type="password" placeholder="Enter Password" [formControl]="password" />
+<br><br>
+<button (click)="login()">Login</button>
+<button (click)="reset()">Reset</button>
+
