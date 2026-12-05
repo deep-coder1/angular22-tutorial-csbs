@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
 import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 import { Header } from './components/header/header';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -520,20 +520,40 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 // export class App {
 // }
 
-// Forms in Angular 
-// Reactive Forms in Angular
-// Form Grouping in Reactive Forms
-export class App {
-  email = new FormControl("default@test.com")
-  password = new FormControl("12345")
+// // Forms in Angular 
+// // Reactive Forms in Angular
+// export class App {
+//   email = new FormControl("default@test.com")
+//   password = new FormControl("12345")
 
-  login(){
-    console.log(this.email.value, this.password.value);
+//   login(){
+//     console.log(this.email.value, this.password.value);
+//   }
+
+//   reset(){
+//     this.email.setValue("");
+//     this.password.setValue("");
+//   }
+// }
+
+// Form Grouping in Reactive Forms
+export class App{
+  loginForm = new FormGroup({
+    name:new FormControl(''),
+    email:new FormControl(''),
+    password:new FormControl(''),
+  })
+
+  handleProfile(){
+    console.log(this.loginForm.value);
   }
 
   reset(){
-    this.email.setValue("");
-    this.password.setValue("");
+    this.loginForm.setValue({
+      name: '',
+      password: '',
+      email: '',
+    })
   }
+  
 }
-

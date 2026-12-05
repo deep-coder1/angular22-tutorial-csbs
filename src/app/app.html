@@ -475,7 +475,7 @@
 
 
 <!-- Forms in Angular  -->
-<h1>Forms in Angular </h1>
+<!-- <h1>Forms in Angular </h1>
 <ul>
   <li>Email: {{email.value}}</li>
   <li>Password: {{password.value}}</li>
@@ -487,5 +487,25 @@
 <input type="password" placeholder="Enter Password" [formControl]="password" />
 <br><br>
 <button (click)="login()">Login</button>
-<button (click)="reset()">Reset</button>
+<button (click)="reset()">Reset</button> -->
+
+<!-- Form Grouping in Reactive Forms -->
+<h1>Form Grouping in Reactive Forms</h1>
+<Ul>
+  <li>Name: {{loginForm.value.name}}</li>
+  <li>Email: {{loginForm.value.email}}</li>
+  <li>Password: {{loginForm.value.password}}</li>
+</Ul>
+<br><br>
+<form [formGroup]="loginForm", (ngSubmit)="handleProfile()" method="post">
+  <input type="text" formControlName="name" placeholder="Enter Name" >
+  <br><br>
+  <input type="text" formControlName="email" placeholder="Enter Email" >
+  <br><br>
+  <input type="password" formControlName="password" placeholder="Enter Password" >
+  <br><br>
+  <button>Submit</button>
+  <button (click)="reset()">Reset</button>
+
+</form>
 
