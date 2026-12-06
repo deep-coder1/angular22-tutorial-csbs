@@ -7,7 +7,8 @@ import { CommonModule } from '@angular/common';
 import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
 import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 import { Header } from './components/header/header';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -21,8 +22,10 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   // imports: [RouterOutlet, DisplayCount, ControlCount, Footer, CommonModule, TrimTextPipe, CurrencyConvertorPipe],
   // imports: [CommonModule, RouterOutlet, RouterLink, Header],
   // imports: [CommonModule, RouterOutlet, Header, RouterLink],
-  // Reactive Form
-  imports: [CommonModule, ReactiveFormsModule],
+  // Reactive Forms in Angular
+  // imports: [CommonModule, ReactiveFormsModule],
+  // Signal Forms in Angular 22 
+  imports: [CommonModule, FormField,],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -522,6 +525,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 // // Forms in Angular 
 // // Reactive Forms in Angular
+// // ReactiveFormsModule Import necessary
 // export class App {
 //   email = new FormControl("default@test.com")
 //   password = new FormControl("12345")
@@ -536,24 +540,57 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 //   }
 // }
 
-// Form Grouping in Reactive Forms
-export class App{
-  loginForm = new FormGroup({
-    name:new FormControl(''),
-    email:new FormControl(''),
-    password:new FormControl(''),
-  })
+// // Form Grouping in Reactive Forms
+// // Reactive Forms Validation 
+// export class App{
+//   loginForm = new FormGroup({
+//     name:new FormControl('', [Validators.required, Validators.maxLength(20)]),
+//     email:new FormControl('', [Validators.required, Validators.email]),
+//     password:new FormControl('', [Validators.required, Validators.minLength(5)]),
+//   })
 
-  handleProfile(){
-    console.log(this.loginForm.value);
-  }
+//   get name(){
+//     return this.loginForm.get('name')
+//   }
 
-  reset(){
-    this.loginForm.setValue({
-      name: '',
-      password: '',
-      email: '',
-    })
-  }
+//   get email(){
+//     return this.loginForm.get('email')
+//   }
+
+//   get password(){
+//     return this.loginForm.get('password')
+//   }
+
+//   handleProfile(){
+//     console.log(this.loginForm.value);
+//   }
+
+//   reset(){
+//     this.loginForm.setValue({
+//       name: '',
+//       password: '',
+//       email: '',
+//     })
+//   }
   
+// }
+
+
+// Signal Forms in Angular 22 
+// from, FormField import necessary
+// import { form, FormField } from '@angular/forms/signals';
+export class App{
+
+  loginModel = signal({email: 'deepak@test.com', password: '1234'})
+
+  loginForm = form(this.loginModel);
+
+  submitForm(){
+    console.log(this.loginForm().value())
+  }
+
+  resetForm(){
+    this.loginModel.set({email: '', password: ''});
+  }
 }
+

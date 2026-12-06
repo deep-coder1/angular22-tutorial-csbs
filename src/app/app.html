@@ -490,22 +490,57 @@
 <button (click)="reset()">Reset</button> -->
 
 <!-- Form Grouping in Reactive Forms -->
-<h1>Form Grouping in Reactive Forms</h1>
-<Ul>
+<!-- <h1>Form Grouping in Reactive Forms</h1> -->
+<!-- <Ul>
   <li>Name: {{loginForm.value.name}}</li>
   <li>Email: {{loginForm.value.email}}</li>
   <li>Password: {{loginForm.value.password}}</li>
-</Ul>
+</Ul> -->
+
+<!-- Reactive Forms Validation  -->
+<!-- <h1>Reactive Forms Validation</h1>
 <br><br>
 <form [formGroup]="loginForm", (ngSubmit)="handleProfile()" method="post">
   <input type="text" formControlName="name" placeholder="Enter Name" >
+  @if(name?.hasError('required') && name?.touched){
+    <span class="error">This name field is required</span>
+  }
+  @if(name?.errors?.['maxlength'] && name?.touched){
+    <span class="error">This name is not valid Above 20 Character write under 20 length</span>
+  }
   <br><br>
   <input type="text" formControlName="email" placeholder="Enter Email" >
+  @if(email?.hasError('required') && email?.touched){
+    <span class="error">This email field is required</span>
+  }
+
+  @if(email?.errors?.['email'] && email?.touched){
+    <span class="error">This email is not valid</span>
+  }
+
   <br><br>
   <input type="password" formControlName="password" placeholder="Enter Password" >
+  @if(password?.hasError('required') && password?.touched){
+    <span class="error">This password field is required</span>
+  }
+
+  @if(password?.errors?.['minlength'] && password?.touched){
+    <span class="error">This password is not valid minimum 5 length</span>
+  }
   <br><br>
-  <button>Submit</button>
+  <button [disabled]="loginForm.invalid">Submit</button>
   <button (click)="reset()">Reset</button>
 
-</form>
+</form> -->
 
+<!-- Signal Forms in Angular 22  -->
+<h1>Signal Forms in Angular 22 </h1>
+<input type="text" placeholder="Enter your Email" [formField]="loginForm.email">
+<br><br>
+<input type="text" placeholder="Enter your Password" [formField]="loginForm.password">
+<br><br>
+<button (click)="submitForm()">Submit</button>
+<button (click)="resetForm()">Reset</button>
+
+<p>{{loginModel().email}}</p>
+<p>{{loginModel().password}}</p>
