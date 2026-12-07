@@ -534,13 +534,32 @@
 </form> -->
 
 <!-- Signal Forms in Angular 22  -->
+<!-- Signal Forms Validation -->
 <h1>Signal Forms in Angular 22 </h1>
+<h1>Signal Forms Validation</h1>
 <input type="text" placeholder="Enter your Email" [formField]="loginForm.email">
+@if(loginForm.email().touched() && loginForm.email().invalid()){
+    <ul class="error">
+      @for(error of loginForm.email().errors(); track error){
+          <li>{{ error.message }}</li>
+      }
+    </ul>
+}
+
 <br><br>
 <input type="text" placeholder="Enter your Password" [formField]="loginForm.password">
+@if(loginForm.password().touched() && loginForm.password().invalid()){
+    <ul class="error">
+      @for(error of loginForm.password().errors(); track error){
+          <li>{{ error.message }}</li>
+      }
+    </ul>
+}
 <br><br>
-<button (click)="submitForm()">Submit</button>
+<button [disabled]="loginForm().invalid()" (click)="submitForm()">Submit</button>
 <button (click)="resetForm()">Reset</button>
 
-<p>{{loginModel().email}}</p>
-<p>{{loginModel().password}}</p>
+<p>Email: {{loginModel().email}}</p>
+<p>Email Touched: {{loginForm.email().touched()}}</p>
+<p>Password: {{loginModel().password}}</p>
+<p>Password Length: {{loginForm.password().value().length}}</p>
