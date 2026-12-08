@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { TrimTextPipe } from './custom-pipe/trim-text-pipe';
 import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 import { Header } from './components/header/header';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
@@ -25,7 +25,7 @@ import { email, form, FormField, maxLength, minLength, required } from '@angular
   // Reactive Forms in Angular
   // imports: [CommonModule, ReactiveFormsModule],
   // Signal Forms in Angular 22 
-  imports: [CommonModule, FormField,],
+  imports: [CommonModule, FormField, FormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -580,33 +580,43 @@ import { email, form, FormField, maxLength, minLength, required } from '@angular
 // from, FormField import necessary
 // import { form, FormField } from '@angular/forms/signals';
 
-// Signal Forms Validation
-// import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
-// imports: [CommonModule, FormField,],
-// These are the necessary imports for Signal Forms and Validation in Angular 22.
-export class App{
+// // Signal Forms Validation
+// // import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
+// // imports: [CommonModule, FormField,],
+// // These are the necessary imports for Signal Forms and Validation in Angular 22.
+// export class App{
 
-  // loginModel = signal({email: 'deepak@test.com', password: '1234'})
-  loginModel = signal({email: '', password: ''})
+//   // loginModel = signal({email: 'deepak@test.com', password: '1234'})
+//   loginModel = signal({email: '', password: ''})
 
-  // loginForm = form(this.loginModel);
-  loginForm = form(this.loginModel,(field)=>{
-    required(field.email, {message: "Email is required"});
-    email(field.email, {message: "Email is not valid"});
-    minLength(field.email,5,{message: "Email must be at least 5 characters long"});
-    required(field.password, {message: "Password is required"});
-    minLength(field.password,5,{message: "Password must be at least 5 characters long"});
-    maxLength(field.password,10,{message: "Password must be at most 10 characters long"});
+//   // loginForm = form(this.loginModel);
+//   loginForm = form(this.loginModel,(field)=>{
+//     required(field.email, {message: "Email is required"});
+//     email(field.email, {message: "Email is not valid"});
+//     minLength(field.email,5,{message: "Email must be at least 5 characters long"});
+//     required(field.password, {message: "Password is required"});
+//     minLength(field.password,5,{message: "Password must be at least 5 characters long"});
+//     maxLength(field.password,10,{message: "Password must be at most 10 characters long"});
 
-  });
+//   });
 
-  submitForm(){
-    console.log(this.loginForm().value())
-  }
+//   submitForm(){
+//     console.log(this.loginForm().value())
+//   }
 
-  resetForm(){
-    this.loginModel.set({email: '', password: ''});
+//   resetForm(){
+//     this.loginModel.set({email: '', password: ''});
+//   }
+// }
+
+
+// Template-Driven Forms
+// FormsModule --> Imports
+export class App {
+
+  userDetails:any=undefined
+  addUser(data:NgForm){
+    console.log(data);
+    this.userDetails=data
   }
 }
-
-

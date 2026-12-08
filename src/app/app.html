@@ -535,7 +535,7 @@
 
 <!-- Signal Forms in Angular 22  -->
 <!-- Signal Forms Validation -->
-<h1>Signal Forms in Angular 22 </h1>
+<!-- <h1>Signal Forms in Angular 22 </h1>
 <h1>Signal Forms Validation</h1>
 <input type="text" placeholder="Enter your Email" [formField]="loginForm.email">
 @if(loginForm.email().touched() && loginForm.email().invalid()){
@@ -562,4 +562,35 @@
 <p>Email: {{loginModel().email}}</p>
 <p>Email Touched: {{loginForm.email().touched()}}</p>
 <p>Password: {{loginModel().password}}</p>
-<p>Password Length: {{loginForm.password().value().length}}</p>
+<p>Password Length: {{loginForm.password().value().length}}</p> -->
+
+
+<!-- Template-Driven Forms -->
+<h1>Template-Driven Forms</h1>
+<ul>
+  <li>Name: {{userDetails?.userName}}</li>
+  <li>Email: {{userDetails?.userEmail}}</li>
+  <li>Gender: {{userDetails?.gender}}</li>
+  <li>Range: {{userDetails?.userRange}}</li>
+  <li>Message: {{userDetails?.userMessage}}</li>
+</ul>
+<form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+  <input type="text" name="userName" placeholder="Enter Name" ngModel>
+  <br><br>
+  <input type="email" name="userEmail" placeholder="Enter Email" ngModel>
+  <br><br>
+  <input type="password" name="userPassword" placeholder="Enter Password" ngModel>
+  <br><br>
+  <select name="gender" id="" ngModel>
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+  <br><br>
+  Range: <input type="range" name="userRange" id="" ngModel>
+  <br><br>
+  <textarea name="userMessage" id="" cols="30" rows="10" placeholder="Enter Message" ngModel></textarea>
+  <br><br>
+  <button>Add User</button>
+</form>
