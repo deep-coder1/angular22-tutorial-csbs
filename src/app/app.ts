@@ -9,6 +9,7 @@ import { CurrencyConvertorPipe } from './custom-pipe/currency-convertor-pipe';
 import { Header } from './components/header/header';
 import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
+import { ProductService } from './services/product-service';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -610,13 +611,32 @@ import { email, form, FormField, maxLength, minLength, required } from '@angular
 // }
 
 
-// Template-Driven Forms
-// FormsModule --> Imports
-export class App {
+// // Template-Driven Forms
+// // FormsModule --> Imports
+// export class App {
 
-  userDetails:any=undefined
-  addUser(data:NgForm){
-    console.log(data);
-    this.userDetails=data
+//   userDetails:any=undefined
+//   addUser(data:NgForm){
+//     console.log(data);
+//     this.userDetails=data
+//   }
+// }
+
+// Services in Angular 
+// ng g service services/productService
+export class App{
+  productData:any=signal([]);
+  constructor(private productService: ProductService) {
+  }
+  // ngOnInit() {
+  //   const products = this.productService.getProducts();
+  //   console.log('Products:', products);
+  //   this.productData.set(products);
+  // }
+
+  loadProducts() {
+    const products = this.productService.getProducts();
+    console.log('Products:', products);
+    this.productData.set(products);
   }
 }

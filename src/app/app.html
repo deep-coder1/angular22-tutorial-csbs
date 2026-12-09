@@ -566,7 +566,7 @@
 
 
 <!-- Template-Driven Forms -->
-<h1>Template-Driven Forms</h1>
+<!-- <h1>Template-Driven Forms</h1>
 <ul>
   <li>Name: {{userDetails?.userName}}</li>
   <li>Email: {{userDetails?.userEmail}}</li>
@@ -593,4 +593,14 @@
   <textarea name="userMessage" id="" cols="30" rows="10" placeholder="Enter Message" ngModel></textarea>
   <br><br>
   <button>Add User</button>
-</form>
+</form> -->
+
+<!-- Services in Angular  -->
+<h1>Services in Angular</h1>
+<h2>Products</h2>
+<button (click)="loadProducts()">Load Data</button>
+<ul>
+  @for(product of productData(); track product.id){
+    <li>{{product.name}} - {{product.price}}</li>
+  }
+</ul>
