@@ -10,6 +10,7 @@ import { Header } from './components/header/header';
 import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
 import { ProductService } from './services/product-service';
+import { Products } from './services/products';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -622,21 +623,39 @@ import { ProductService } from './services/product-service';
 //   }
 // }
 
-// Services in Angular 
-// ng g service services/productService
-export class App{
-  productData:any=signal([]);
-  constructor(private productService: ProductService) {
-  }
-  // ngOnInit() {
-  //   const products = this.productService.getProducts();
-  //   console.log('Products:', products);
-  //   this.productData.set(products);
-  // }
+// // Services in Angular 
+// // ng g service services/productService
+// export class App{
+//   productData:any=signal([]);
+//   constructor(private productService: ProductService) {
+//   }
+//   // ngOnInit() {
+//   //   const products = this.productService.getProducts();
+//   //   console.log('Products:', products);
+//   //   this.productData.set(products);
+//   // }
 
-  loadProducts() {
-    const products = this.productService.getProducts();
-    console.log('Products:', products);
-    this.productData.set(products);
+//   loadProducts() {
+//     const products = this.productService.getProducts();
+//     console.log('Products:', products);
+//     this.productData.set(products);
+//   }
+// }
+
+
+// API in Angular 22
+// Call API in Angular
+// https://dummyjson.com/products
+// ng g s services/products
+export class App{
+  productData:any=signal('')
+  constructor(private products: Products) {}
+
+  ngOnInit() {
+    // this.products.getProducts().then((data) => {
+    this.products.getProducts().subscribe((data) => {
+      console.log('Products:', data);
+      this.productData.set(data.products)
+    });
   }
 }
