@@ -11,6 +11,7 @@ import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Valid
 import { email, form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
 import { ProductService } from './services/product-service';
 import { Products } from './services/products';
+import { ProductDataType } from './services/productDataType';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -647,15 +648,24 @@ import { Products } from './services/products';
 // Call API in Angular
 // https://dummyjson.com/products
 // ng g s services/products
+
+// Interface for API Data in Angular 22
 export class App{
-  productData:any=signal('')
+  // productData:any=signal('')
+  // Interface for API Data in Angular 22
+  productData = signal<ProductDataType[] | undefined>(undefined)
   constructor(private products: Products) {}
 
   ngOnInit() {
     // this.products.getProducts().then((data) => {
+    // Interface for API Data in Angular 22
     this.products.getProducts().subscribe((data) => {
       console.log('Products:', data);
       this.productData.set(data.products)
     });
   }
 }
+
+// export class App{
+
+// }

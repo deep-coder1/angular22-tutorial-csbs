@@ -607,13 +607,13 @@
 
 
 <!-- API in Angular 22 -->
+<!-- <li>{{product.title}} - {{product.price}}</li>
+<li><img src="{{product.thumbnail}}" alt="{{product.title}}" width="100px"></li> -->
 <h1>API in Angular 22</h1>
 <h1>Call API in Angular 22</h1>
 <h2>Product List</h2>
 <ul style="list-style: none;">
   @for(product of productData(); track product.id){
-    <!-- <li>{{product.title}} - {{product.price}}</li>
-    <li><img src="{{product.thumbnail}}" alt="{{product.title}}" width="100px"></li> -->
     <li style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
       <h3>Name: {{product.title}}</h3>
       <p>Price: {{product.price}}</p>
@@ -621,4 +621,7 @@
     </li>
   }
 </ul>
+
+<!-- Interface for API Data in Angular 22  -->
+<!-- <h1>Interface for API Data in Angular 22</h1> -->
 
