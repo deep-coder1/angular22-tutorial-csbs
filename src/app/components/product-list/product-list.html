@@ -1,0 +1,30 @@
+<h2>Product List</h2>
+<ul style="list-style: none;">
+  @for(product of productData(); track product.id){
+    <!-- <li style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+      <h3>Name: {{product.title}}</h3>
+      <p>Price: {{product.price}}</p>
+      <img src="{{product.thumbnail}}" alt="{{product.title}}" width="100px">
+    </li> -->
+    <!-- <a [routerLink]="['/details', product.id]" style="text-decoration: none; color: inherit;">
+      <li style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+        <h3>Name: {{product.title}}</h3>
+        <p>Price: {{product.price}}</p>
+        <img src="{{product.thumbnail}}" alt="{{product.title}}" width="100px">
+      </li>
+    </a> -->
+
+    <!-- <ul>
+    <a routerLink="details">{{product.title}}</a>
+    </ul> -->
+
+     <ul style="list-style: none; padding: 0;">
+      <li style="border: 1px solid gray; padding: 10px; margin-bottom: 10px;">
+        <h3>Name: {{product.title}}</h3>
+        <p>Price: {{product.price}}</p>
+        <img src="{{product.thumbnail}}" alt="{{product.title}}" width="100px">
+        <a [routerLink]="['/details', product.id]" style="text-decoration: none; color: inherit;">View Details</a>
+      </li>
+    </ul>
+  }
+</ul>

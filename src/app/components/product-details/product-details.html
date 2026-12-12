@@ -1,0 +1,60 @@
+<!-- export interface ProductDataType{
+    id:number,
+    title:string,
+    description:string,
+    category:string,
+    price:number,
+    discountPercentage:number,
+    rating:number,
+    stock:number,
+    tags:string[],
+    brand:string,
+    sku:string,
+    weight:number,
+    dimensions: {
+        width:number,
+        height:number,
+        depth:number
+    },
+    warrantyInformation:string,
+    shippingInformation:string,
+    availabilityStatus:string,
+    reviews:object[],
+    returnPolicy:string,
+    minimumOrderQuantity:number,
+    meta: {
+        createdAt:string,
+        updatedAt:string,
+        barcode:string,
+        qrCode:string
+    },
+    images:string[],
+    thumbnail:string
+} -->
+
+<h2>Product Details</h2>
+<img src="{{productData()[0]?.thumbnail}}" alt="{{productData()[0]?.title}}" width="100px">
+<ul>
+    <li>Name: {{productData()[0]?.title}}</li>
+    <li>Price: {{productData()[0]?.price}}</li>
+    <li>Description: {{productData()[0]?.description}}</li>
+    <li>Category: {{productData()[0]?.category}}</li>
+    <li>Discount Percentage: {{productData()[0]?.discountPercentage}}</li>
+    <li>Rating: {{productData()[0]?.rating}}</li>
+    <li>Stock: {{productData()[0]?.stock}}</li>
+    <li>Tags: {{productData()[0]?.tags}}</li>
+    <li>Brand: {{productData()[0]?.brand}}</li>
+    <li>SKU: {{productData()[0]?.sku}}</li>
+    <li>Weight: {{productData()[0]?.weight}}</li>
+    <li>Dimensions: {{productData()[0]?.dimensions}}</li>
+    <li>Warranty Information: {{productData()[0]?.warrantyInformation}}</li>
+    <li>Shipping Information: {{productData()[0]?.shippingInformation}}</li>
+    <li>Availability Status: {{productData()[0]?.availabilityStatus}}</li>
+    <li>Reviews: {{productData()[0]?.reviews}}</li>
+    <li>Return Policy: {{productData()[0]?.returnPolicy}}</li>
+    <li>Minimum Order Quantity: {{productData()[0]?.minimumOrderQuantity}}</li>
+    <li>Meta: {{productData()[0]?.meta}}</li>
+    <li>Images: {{productData()[0]?.images}}</li>
+    <li>Thumbnail: {{productData()[0]?.thumbnail}}</li>
+    <li>Thumbnail: <img src="{{productData()[0]?.thumbnail}}" alt="{{productData()[0]?.title}}" width="100px"></li>
+</ul>

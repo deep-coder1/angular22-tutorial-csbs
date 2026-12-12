@@ -10,6 +10,8 @@ import { Home2 } from './pages/home2/home2';
 import { User2 } from './pages/user2/user2';
 import { Setting } from './pages/setting/setting';
 import { Admin } from './pages/admin/admin';
+import { ProductList } from './components/product-list/product-list';
+import { ProductDetails } from './components/product-details/product-details';
 
 export const routes: Routes = [
     // {path: '', redirectTo: 'home', pathMatch: 'full'},
@@ -28,7 +30,7 @@ export const routes: Routes = [
     {path: "user-details/:id", component:UserDetails},
     
     // Nested routes
-    {path: "", component:Home2},
+    // {path: "", component:Home2},
     {path: "admin", loadComponent:()=> import('./pages/admin/admin').then((c)=>c.Admin),},
     {path: "user2", 
         // component:User2,
@@ -40,6 +42,8 @@ export const routes: Routes = [
             {path: 'setting', loadComponent:()=> import('./pages/setting/setting').then((c)=>c.Setting),},
         ]
     },
+    {path: '', component:ProductList},
+    {path: 'details/:id', component:ProductDetails},
 
     {path: "**", component:PageNotFound},
 ];

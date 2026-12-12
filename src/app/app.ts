@@ -12,6 +12,7 @@ import { email, form, FormField, maxLength, minLength, required } from '@angular
 import { ProductService } from './services/product-service';
 import { Products } from './services/products';
 import { ProductDataType } from './services/productDataType';
+import { ProductList } from './components/product-list/product-list';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -28,7 +29,9 @@ import { ProductDataType } from './services/productDataType';
   // Reactive Forms in Angular
   // imports: [CommonModule, ReactiveFormsModule],
   // Signal Forms in Angular 22 
-  imports: [CommonModule, FormField, FormsModule],
+  // imports: [CommonModule, FormField, FormsModule],
+  // Dynamic Routing with API 
+  imports: [CommonModule, RouterOutlet, ProductList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -650,22 +653,23 @@ import { ProductDataType } from './services/productDataType';
 // ng g s services/products
 
 // Interface for API Data in Angular 22
+// Dynamic Routing with API 
+// ng g c components/product-list
+// ng g c components/product-details
 export class App{
-  // productData:any=signal('')
-  // Interface for API Data in Angular 22
-  productData = signal<ProductDataType[] | undefined>(undefined)
-  constructor(private products: Products) {}
+  // // productData:any=signal('')
+  // // Interface for API Data in Angular 22
+  // productData = signal<ProductDataType[] | undefined>(undefined)
+  // constructor(private products: Products) {}
 
-  ngOnInit() {
-    // this.products.getProducts().then((data) => {
-    // Interface for API Data in Angular 22
-    this.products.getProducts().subscribe((data) => {
-      console.log('Products:', data);
-      this.productData.set(data.products)
-    });
-  }
+  // ngOnInit() {
+  //   // this.products.getProducts().then((data) => {
+  //   // Interface for API Data in Angular 22
+  //   this.products.getProducts().subscribe((data) => {
+  //     console.log('Products:', data);
+  //     this.productData.set(data.products)
+  //   });
+  // }
+  
 }
 
-// export class App{
-
-// }
