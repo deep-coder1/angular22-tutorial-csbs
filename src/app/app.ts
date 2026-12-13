@@ -13,6 +13,7 @@ import { ProductService } from './services/product-service';
 import { Products } from './services/products';
 import { ProductDataType } from './services/productDataType';
 import { ProductList } from './components/product-list/product-list';
+import { UserList } from './components/user-list/user-list';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -31,7 +32,9 @@ import { ProductList } from './components/product-list/product-list';
   // Signal Forms in Angular 22 
   // imports: [CommonModule, FormField, FormsModule],
   // Dynamic Routing with API 
-  imports: [CommonModule, RouterOutlet, ProductList],
+  // imports: [CommonModule, RouterOutlet, ProductList],
+  // Integrate JSON Server API in Angular
+  imports: [CommonModule, UserList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -647,33 +650,36 @@ import { ProductList } from './components/product-list/product-list';
 // }
 
 
-// API in Angular 22
-// Call API in Angular
-// https://dummyjson.com/products
-// ng g s services/products
+// // API in Angular 22
+// // Call API in Angular
+// // https://dummyjson.com/products
+// // ng g s services/products
 
-// Interface for API Data in Angular 22
-// Dynamic Routing with API 
-// ng g c components/product-list
-// ng g c components/product-details
-export class App{
-  // // productData:any=signal('')
-  // // Interface for API Data in Angular 22
-  // productData = signal<ProductDataType[] | undefined>(undefined)
-  // constructor(private products: Products) {}
-
-  // ngOnInit() {
-  //   // this.products.getProducts().then((data) => {
-  //   // Interface for API Data in Angular 22
-  //   this.products.getProducts().subscribe((data) => {
-  //     console.log('Products:', data);
-  //     this.productData.set(data.products)
-  //   });
-  // }
-  
-}
-
+// // Interface for API Data in Angular 22
+// // Dynamic Routing with API 
+// // ng g c components/product-list
+// // ng g c components/product-details
 // export class App{
+//   // // productData:any=signal('')
+//   // // Interface for API Data in Angular 22
+//   // productData = signal<ProductDataType[] | undefined>(undefined)
+//   // constructor(private products: Products) {}
 
+//   // ngOnInit() {
+//   //   // this.products.getProducts().then((data) => {
+//   //   // Interface for API Data in Angular 22
+//   //   this.products.getProducts().subscribe((data) => {
+//   //     console.log('Products:', data);
+//   //     this.productData.set(data.products)
+//   //   });
+//   // }
+  
 // }
-// Dynamic Routing with API 
+
+// JSON Server for API in Angular 
+// Integrate JSON Server API in Angular
+// ng g c components/user-list
+// ng g s services/user-service-json
+export class App{
+
+}
