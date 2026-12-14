@@ -1,0 +1,32 @@
+<h2>Add New User</h2>
+
+<!-- <div class="form-container">
+  <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" [(ngModel)]="user.name" required />
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age:</label>
+      <input type="text" id="age" name="age" [(ngModel)]="user.age" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" [(ngModel)]="user.email" required />
+    </div>
+
+    <button type="submit" (click)="addUser()" [disabled]="!userForm.form.valid">Add User</button>
+  </form>
+</div> -->
+
+<div>
+    <input type="text" placeholder="Name" [formControl]="name">
+    <br><br>
+    <input type="text" placeholder="Age" [formControl]="age">
+    <br><br>
+    <input type="email" placeholder="Email" [formControl]="email">
+    <br><br>
+    <button (click)="addUser()">Add User</button>
+</div>

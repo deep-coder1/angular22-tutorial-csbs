@@ -14,4 +14,8 @@ export class UserServiceJson {
   getUsers() {
     return this.http.get<users[]>(this.url);
   }
+
+  addUser(userData: users) {
+    return this.http.post<users>(this.url, userData);
+  }
 }

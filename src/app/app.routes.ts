@@ -12,6 +12,8 @@ import { Setting } from './pages/setting/setting';
 import { Admin } from './pages/admin/admin';
 import { ProductList } from './components/product-list/product-list';
 import { ProductDetails } from './components/product-details/product-details';
+import { UserList } from './components/user-list/user-list';
+import { AddUser } from './components/add-user/add-user';
 
 export const routes: Routes = [
     // {path: '', redirectTo: 'home', pathMatch: 'full'},
@@ -42,8 +44,11 @@ export const routes: Routes = [
             {path: 'setting', loadComponent:()=> import('./pages/setting/setting').then((c)=>c.Setting),},
         ]
     },
-    {path: '', component:ProductList},
-    {path: 'details/:id', component:ProductDetails},
+    // {path: '', component:ProductList},
+    // {path: 'details/:id', component:ProductDetails},
+
+    {path: 'user-list', component:UserList},
+    {path: 'add', component:AddUser},
 
     {path: "**", component:PageNotFound},
 ];

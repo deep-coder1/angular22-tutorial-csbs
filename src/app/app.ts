@@ -13,7 +13,7 @@ import { ProductService } from './services/product-service';
 import { Products } from './services/products';
 import { ProductDataType } from './services/productDataType';
 import { ProductList } from './components/product-list/product-list';
-import { UserList } from './components/user-list/user-list';
+// import { UserList } from './components/user-list/user-list';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
 // import { AdminData } from './admin-data/admin-data';
@@ -34,7 +34,9 @@ import { UserList } from './components/user-list/user-list';
   // Dynamic Routing with API 
   // imports: [CommonModule, RouterOutlet, ProductList],
   // Integrate JSON Server API in Angular
-  imports: [CommonModule, UserList],
+  // imports: [CommonModule, UserList],
+  // POST API Integrate
+  imports: [CommonModule, RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -676,10 +678,15 @@ import { UserList } from './components/user-list/user-list';
   
 // }
 
-// JSON Server for API in Angular 
-// Integrate JSON Server API in Angular
-// ng g c components/user-list
-// ng g s services/user-service-json
+// // JSON Server for API in Angular 
+// // Integrate JSON Server API in Angular
+// // ng g c components/user-list
+// // ng g s services/user-service-json
+// export class App{
+// }
+
+// Integrate POST API in Angular 
+// npx json-server db.json
 export class App{
 
 }
