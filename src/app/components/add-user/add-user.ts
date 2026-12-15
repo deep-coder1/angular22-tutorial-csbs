@@ -18,36 +18,6 @@ export class AddUser {
 
   constructor(private userService: UserServiceJson, private router: Router) {}
 
-  // addUser() {
-    // const userData = {
-    //   name: this.name.value,
-    //   age: this.age.value,
-    //   email: this.email.value,
-    // };
-
-    // console.log("User Data:", userData)
-
-    // // Perform the POST request to add the user
-    // fetch('http://localhost:3000/users', {
-    //   method: 'POST',
-    //   headers: {
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify(userData),
-    // })
-    //   .then((response) => response.json())
-    //   .then((data) => {
-    //     console.log('User added successfully:', data);
-    //     // Reset the form fields after successful submission
-    //     this.name.reset();
-    //     this.age.reset();
-    //     this.email.reset();
-    //   })
-    //   .catch((error) => {
-    //     console.error('Error adding user:', error);
-    //   });
-  // }
-
   addUser() {
     let name = this.name.value;
     let age = this.age.value;

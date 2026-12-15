@@ -690,3 +690,4 @@ import { ProductList } from './components/product-list/product-list';
 export class App{
 
 }
+// Call Delete API in Angular 22 

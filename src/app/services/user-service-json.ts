@@ -18,4 +18,13 @@ export class UserServiceJson {
   addUser(userData: users) {
     return this.http.post<users>(this.url, userData);
   }
+
+  deleteUser(id: number | undefined) {
+    if (id === undefined) {
+      console.error('User ID is undefined. Cannot delete user.');
+      return;
+    }
+    const deleteUrl = `${this.url}/${id}`;
+    return this.http.delete(deleteUrl);
+  }
 }
