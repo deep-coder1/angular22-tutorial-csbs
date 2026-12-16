@@ -687,7 +687,9 @@ import { ProductList } from './components/product-list/product-list';
 
 // Integrate POST API in Angular 
 // npx json-server db.json
+// Call Delete API in Angular 22 
 export class App{
 
 }
-// Call Delete API in Angular 22 
+// Populate Data in Angular Form
+// ng g c components/edit-user

@@ -9,7 +9,10 @@
         <li>Age: {{ user.age }}</li>
         <li>Email: {{ user.email }}</li>
       </ul>
-      <button (click)="deleteUser(user.id)">Delete</button>
+      <div>
+        <button (click)="editUser(user.id)">Edit</button>
+        <button (click)="deleteUser(user.id)">Delete</button>
+      </div>
     </div>
   }
 </ul>

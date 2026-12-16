@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 // import { UserService } from '../../services/user-service';
 import { users } from '../../services/user-data-type';
 import { UserServiceJson } from '../../services/user-service-json';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -12,7 +13,7 @@ import { UserServiceJson } from '../../services/user-service-json';
 export class UserList {
   // usersData = signal<any[]>([]);
   usersData = signal<users[] | undefined>(undefined);
-  constructor(private userService: UserServiceJson) {}
+  constructor(private userService: UserServiceJson, private router: Router) {}
   ngOnInit() {
     // this.userService.getUsers().subscribe((data) => {
     //   console.log("Users Data:", data)
@@ -59,5 +60,13 @@ export class UserList {
   //     );
   //   }
   // }
+
+  editUser(id: number | undefined) {
+    if (id) {
+      // Navigate to the edit user page with the user ID
+      // window.location.href = `/edit/${id}`;
+      this.router.navigate([`/edit/${id}`]);
+    }
+  }
 
 }

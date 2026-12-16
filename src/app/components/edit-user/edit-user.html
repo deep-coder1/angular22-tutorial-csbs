@@ -1,0 +1,11 @@
+<h2>Edit User</h2>
+
+<div>
+  <input type="text" placeholder="Name" name="name" [formControl]="name" />
+  <br /><br />
+  <input type="text" placeholder="Age" name="age" [formControl]="age" />
+  <br /><br />
+  <input type="email" placeholder="Email" name="email" [formControl]="email" />
+  <br /><br />
+  <button (click)="editUser()">Edit User</button>
+</div>

@@ -27,4 +27,17 @@ export class UserServiceJson {
     const deleteUrl = `${this.url}/${id}`;
     return this.http.delete(deleteUrl);
   }
+
+  // editUser(id: number | undefined, userData: users) {
+  //   if (id === undefined) {
+  //     console.error('User ID is undefined. Cannot edit user.');
+  //     return;
+  //   }
+  //   const editUrl = `${this.url}/${id}`;
+  //   return this.http.put(editUrl, userData);
+  // }
+
+  getUser(id: string | undefined) {
+    return this.http.get<users>(`${this.url}/${id}`);
+  }
 }

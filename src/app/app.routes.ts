@@ -14,6 +14,7 @@ import { ProductList } from './components/product-list/product-list';
 import { ProductDetails } from './components/product-details/product-details';
 import { UserList } from './components/user-list/user-list';
 import { AddUser } from './components/add-user/add-user';
+import { EditUser } from './components/edit-user/edit-user';
 
 export const routes: Routes = [
     // {path: '', redirectTo: 'home', pathMatch: 'full'},
@@ -49,6 +50,7 @@ export const routes: Routes = [
 
     {path: 'user-list', component:UserList},
     {path: 'add', component:AddUser},
+    {path: 'edit/:id', component:EditUser},
 
     {path: "**", component:PageNotFound},
 ];
