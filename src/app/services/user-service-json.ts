@@ -37,7 +37,11 @@ export class UserServiceJson {
   //   return this.http.put(editUrl, userData);
   // }
 
-  getUser(id: string | undefined) {
+  getUser(id: string) {
     return this.http.get<users>(`${this.url}/${id}`);
+  }
+
+  userEdit(data:users, id: string) {
+    return this.http.put<users>(`${this.url}/${id}`,data);
   }
 }
