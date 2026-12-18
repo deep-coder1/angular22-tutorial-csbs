@@ -688,8 +688,14 @@ import { ProductList } from './components/product-list/product-list';
 // Integrate POST API in Angular 
 // npx json-server db.json
 // Call Delete API in Angular 22 
+// Populate Data in Angular Form
+// ng g c components/edit-user
+// Call PUT API to Update Data
+
+// Tailwind CSS with Angular
+// Setup Tailwind CSS in Angular
+// npm install tailwindcss @tailwindcss/postcss postcss --force
 export class App{
 
 }
-// Populate Data in Angular Form
-// ng g c components/edit-user
+
