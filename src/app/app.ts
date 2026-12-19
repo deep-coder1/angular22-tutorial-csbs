@@ -13,6 +13,9 @@ import { ProductService } from './services/product-service';
 import { Products } from './services/products';
 import { ProductDataType } from './services/productDataType';
 import { ProductList } from './components/product-list/product-list';
+import {MatButtonModule} from '@angular/material/button';
+import {MatBadgeModule} from '@angular/material/badge';
+import {MatCardModule} from '@angular/material/card';
 // import { UserList } from './components/user-list/user-list';
 // import { Profile } from './profile/profile';
 // import { UserData } from './user-data/user-data';
@@ -36,7 +39,9 @@ import { ProductList } from './components/product-list/product-list';
   // Integrate JSON Server API in Angular
   // imports: [CommonModule, UserList],
   // POST API Integrate
-  imports: [CommonModule, RouterOutlet, RouterLink],
+  // Angular Material UI
+  imports: [CommonModule, RouterOutlet, RouterLink, MatButtonModule, MatBadgeModule, MatCardModule],
+  
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -698,4 +703,7 @@ import { ProductList } from './components/product-list/product-list';
 export class App{
 
 }
+
+// Material UI with Angular 
+// ng add @angular/material
 
