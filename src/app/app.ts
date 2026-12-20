@@ -707,3 +707,10 @@ export class App{
 // Material UI with Angular 
 // ng add @angular/material
 
+// Make Angular Production Build 
+// ng build
+// npm i -g http-server
+// cd dist/my-app/browser
+// http-server -p 7000
+// http://10.161.149.207:7000 --> This port come for production build
+// http://127.0.0.1:7000
