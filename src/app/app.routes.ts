@@ -21,7 +21,7 @@ export const routes: Routes = [
     //     {path: 'home', loadComponent: () => import('./home/home.component').then(m => m.HomeComponent)
     // }
 
-    {path: "home", component:Home},
+    {path: "", component:Home},
     // {path: "about", component:About},
     {path: "about/:name/:age", component:About},
     {path: "about/:name", component:About},
